@@ -1,0 +1,24 @@
+<dialog class="modal" data-circle-dialog aria-labelledby="circle-t">
+  <form class="stack gap-16" data-circle-form novalidate>
+    <div class="row between"><h2 class="h4" id="circle-t" data-circle-form-title>New circle</h2><button class="icon-btn ghost" type="button" aria-label="Close" data-close>{{icon:x}}</button></div>
+    <div class="circle-preview row gap-16"><span class="circle-av lg" data-colour="pink" data-cf-av>🎉</span><span class="stack gap-2 grow" style="min-width:0"><span class="label ellipsis" data-cf-name>Your circle</span><span class="caption t3">Only people with the link can join.</span></span></div>
+    <div class="field"><label for="cf-name">Name</label><input class="input" id="cf-name" name="name" maxlength="40" required placeholder="e.g. Brazil gang, Uni girls, Sunday lunch"></div>
+    <fieldset class="field">
+      <legend class="label">Emoji</legend>
+      <div class="emoji-pick" role="radiogroup" aria-label="Emoji" data-emoji-pick>{{> circle-emoji}}</div>
+    </fieldset>
+    <fieldset class="field">
+      <legend class="label">Colour</legend>
+      <div class="colour-pick" role="radiogroup" aria-label="Colour" data-colour-pick>
+        <button type="button" role="radio" aria-checked="true" data-colour="pink" aria-label="Pink"></button>
+        <button type="button" role="radio" aria-checked="false" data-colour="amber" aria-label="Amber"></button>
+        <button type="button" role="radio" aria-checked="false" data-colour="green" aria-label="Green"></button>
+        <button type="button" role="radio" aria-checked="false" data-colour="blue" aria-label="Blue"></button>
+        <button type="button" role="radio" aria-checked="false" data-colour="coral" aria-label="Coral"></button>
+        <button type="button" role="radio" aria-checked="false" data-colour="violet" aria-label="Violet"></button>
+      </div>
+    </fieldset>
+    <p class="form-error" data-error role="alert" hidden></p>
+    <div class="row gap-8" style="justify-content:flex-end"><button class="btn btn-outline btn-sm" type="button" data-close>Cancel</button><button class="btn btn-primary btn-sm" type="submit" data-circle-submit>Create circle</button></div>
+  </form>
+</dialog>

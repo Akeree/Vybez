@@ -19,6 +19,7 @@ const MODULES = {
   public: ['live', 'set', 'profile', 'explore', 'invite', 'upgrade'],
   account: ['notifications', 'settings', 'home'],
   group: ['group'],
+  circles: ['circles', 'circle', 'outing', 'join'],
 };
 const moduleFor = (p) => Object.keys(MODULES).find((m) => MODULES[m].includes(p));
 
@@ -55,6 +56,8 @@ async function run() {
     // Fallback for when the edge redirect didn't run (no product cookie yet, or a stale one).
     if (S.me && productOf(S.me) !== product) { location.replace(`${homeFor(S.me)}?from=${product}`); return false; }
   }
+  // Reminder pop-ups for circles on every Vybez Social page.
+  if (product === 'social' && S.me && page !== 'circles') import('./core/reminders.js').then((m) => m.startPopups()).catch(() => {});
   if (!modPromise) return true;
   const pages = (await modPromise).default;
   await pages[page]?.();

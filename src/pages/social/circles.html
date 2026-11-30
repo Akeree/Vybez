@@ -1,0 +1,18 @@
+<!--meta {"title": "Your circles", "description": "Private circles for your friends: talk, make plans and see who’s coming.", "layout": "social", "app": "circles", "page": "circles", "noindex": true}-->
+<div class="app-head end">
+  <div class="stack gap-4">
+    <p class="overline">Vybez Social</p>
+    <h1 class="h-page">Your circles</h1>
+    <p class="t2" style="max-width:620px">Private groups for your people. Turn “we should do something” into a plan everyone can see.</p>
+  </div>
+  <div class="actions"><button class="btn btn-primary btn-pad-sm" type="button" data-new-circle>{{icon:plus:18}}New circle</button></div>
+</div>
+<section class="stack gap-8" aria-labelledby="needs-t" data-needs hidden>
+  <div class="row between"><h2 class="h4" id="needs-t">Needs you</h2><span class="caption t3" data-needs-count></span></div>
+  <ol class="stack gap-8" data-needs-list></ol>
+</section>
+<section class="stack gap-8" aria-labelledby="circles-t">
+  <h2 class="sr-only" id="circles-t">Circles</h2>
+  <div class="circle-grid" data-circles><div class="skeleton" style="height:148px"></div><div class="skeleton" style="height:148px"></div></div>
+</section>
+{{> circle-form}}

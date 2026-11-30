@@ -6,6 +6,8 @@ import { DEFAULT_PREFS, RESERVED, slug, selfUser, saveUser, needUser, readProduc
 import { listSets, listCrates, VIS, EMOJI } from '../domain/music.js';
 import { getNight, nightGuests } from '../domain/nights.js';
 import { groupKeys } from '../domain/group.js';
+import { getCircle, userCircles } from '../domain/circles.js';
+import { leaveCircle } from './circles.js';
 
 route('GET', 'me', async (ctx) => {
   if (!ctx.user) return { user: null, storage: store.kind };
@@ -49,7 +51,7 @@ route('PATCH', 'me', async (ctx) => {
     for (const k of ['liveTracklist', 'comments', 'exploreLive']) if (k in b.prefs) p[k] = !!b.prefs[k];
     if (b.prefs.notify && typeof b.prefs.notify === 'object') {
       p.notify = { ...p.notify };
-      for (const k of ['rsvp', 'follow', 'comments', 'product']) if (k in b.prefs.notify) p.notify[k] = !!b.prefs.notify[k];
+      for (const k of ['rsvp', 'plans', 'follow', 'comments', 'product']) if (k in b.prefs.notify) p.notify[k] = !!b.prefs.notify[k];
     }
     u.prefs = p;
   }
@@ -108,6 +110,12 @@ route('DELETE', 'me', async (ctx) => {
     cmds.push(['DEL', `night:${id}`, `night:${id}:g`, `photo:${id}`, ...(await groupKeys(id))]);
     if (n) cmds.push(['DEL', `code:${n.code}`]);
   }
+  // Circles: leave each one (ownership passes on; the last member out deletes it).
+  for (const cid of await store.cmd('SMEMBERS', userCircles(u.id))) {
+    const c = await getCircle(cid);
+    if (c) await leaveCircle(c, u.id, null);
+  }
+  cmds.push(['DEL', userCircles(u.id)]);
   for (const f of following) cmds.push(['SREM', `u:${f}:followers`, u.id]);
   for (const f of followers) cmds.push(['SREM', `u:${f}:following`, u.id]);
   cmds.push(['SREM', 'djs', u.id], ['SREM', 'live:on', u.id]);

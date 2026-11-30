@@ -8,7 +8,7 @@ export const slug = (s) => String(s || '').toLowerCase().normalize('NFKD').repla
 
 export const DEFAULT_PREFS = {
   visibility: 'public', liveTracklist: true, comments: true, exploreLive: true,
-  notify: { rsvp: true, follow: true, comments: true, product: false },
+  notify: { rsvp: true, plans: true, follow: true, comments: true, product: false },
 };
 
 // ---------- products ----------
@@ -25,7 +25,7 @@ export const PRODUCT_NAME = { dj: 'Vybez DJ', social: 'Vybez Social' };
 export const djOpen = () => /^(1|true|yes|on)$/i.test(process.env.DJ_OPEN || '');
 export const DJ_CLOSED_MESSAGE = 'Vybez DJ isn’t open yet. Vybez Social is open now.';
 // Activity types each product shows. Anything else stays in storage but isn't listed.
-export const ACTIVITY_TYPES = { dj: ['follow', 'save', 'comment', 'live'], social: ['rsvp'] };
+export const ACTIVITY_TYPES = { dj: ['follow', 'save', 'comment', 'live'], social: ['rsvp', 'plan', 'circle'] };
 
 export function publicUser(u) {
   if (!u) return null;
@@ -36,7 +36,7 @@ export function publicUser(u) {
   };
 }
 export function selfUser(u) {
-  return { ...publicUser(u), email: u.email, prefs: { ...DEFAULT_PREFS, ...(u.prefs || {}) }, onboarded: !!u.onboarded, plan: u.plan || 'free' };
+  return { ...publicUser(u), email: u.email, prefs: { ...DEFAULT_PREFS, ...(u.prefs || {}), notify: { ...DEFAULT_PREFS.notify, ...(u.prefs?.notify || {}) } }, onboarded: !!u.onboarded, plan: u.plan || 'free' };
 }
 
 export async function getUser(id) { return id ? store.getJSON(`u:${id}`) : null; }
