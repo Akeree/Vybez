@@ -1,8 +1,8 @@
-<!--meta {"title":"Help","description":"Help with Vybez: getting started, importing sets, going live, invites, billing, privacy and data.","layout":"site"}-->
+<!--meta {"title":"Help","description":"Help with Vybez: getting started, importing sets, going live, invites, billing, privacy and data.","layout":"site","page":"help"}-->
 <div class="wrap stack gap-32" style="padding-top:32px;padding-bottom:96px">
   <div class="stack gap-16" style="max-width:720px">
     <h1 class="h1">How can we help?</h1>
-    <label class="search round">{{icon:search:18}}<span class="sr-only">Search help</span><input type="search" placeholder="Try “plus-ones” or “door list”"></label>
+    <label class="search round">{{icon:search:18}}<span class="sr-only">Search help</span><input type="search" placeholder="Try “plus-ones” or “door list”" data-help-search aria-controls="faq"></label>
     {{#djopen}}<div class="row gap-8 wrap-row"><span class="caption t3">Popular:</span><a class="pill" href="#imports">Import a Serato set</a><a class="pill" href="#imports">Export from rekordbox</a><a class="pill" href="/guides">Go live</a><a class="pill" href="/social/new">Invite guests</a></div>{{/djopen}}{{#djsoon}}<div class="row gap-8 wrap-row"><span class="caption t3">Popular:</span><a class="pill" href="/social/new">Plan a night</a><a class="pill" href="/i/tobi-30">See an invite</a></div>{{/djsoon}}
   </div>
   <ul class="topics">
@@ -13,6 +13,21 @@
     <li><a class="card topic" href="/pricing"><span class="tile">{{icon:badge-check}}</span><span class="h4">Account and billing</span><span class="small t2">Plans, payments, receipts and cancelling.</span></a></li>
     <li><a class="card topic" href="/privacy"><span class="tile">{{icon:shield-check}}</span><span class="h4">Privacy and data</span><span class="small t2">What we keep, downloading your data, deleting your account.</span></a></li>
   </ul>
+  <section class="stack gap-16" aria-labelledby="faq-t">
+    <h2 class="h3" id="faq-t">Common questions</h2>
+    <div class="card faq" id="faq" data-faq>
+      <details><summary>Do my guests need an account or an app?{{icon:chevron-right:18}}</summary><p class="small t2">No. Guests open your link on WhatsApp, iMessage or anywhere else and RSVP with their name. No app, no account, no password. Only hosts and circle members need a free Vybez Social account.</p></details>
+      <details><summary>How do plus-ones work?{{icon:chevron-right:18}}</summary><p class="small t2">Turn on plus-ones when you plan the night. Guests tick “I’m bringing a plus-one” and the extra person counts toward your guest cap.</p></details>
+      <details><summary>Who sees the address?{{icon:chevron-right:18}}</summary><p class="small t2">Everyone with the link sees the area, like “Lekki Phase 1”. The full address only shows to guests on the list. If you approve each RSVP, it shows once you approve them.</p></details>
+      <details><summary>How does the door list work?{{icon:chevron-right:18}}</summary><p class="small t2">Every guest on the list gets a short pass code. Open your night and tap Door mode to check people in by code or by name. It works on any phone.</p></details>
+      <details><summary>What is the group?{{icon:chevron-right:18}}</summary><p class="small t2">Each night has a private group for the host and approved guests: a chat, a rides board to offer seats or split a cab, check-ins (“I’m here”, “Home safe”) and a wall for photos. Guests see first names only.</p></details>
+      <details><summary>Does Vybez track my location for check-ins?{{icon:chevron-right:18}}</summary><p class="small t2">No. Check-ins only share what you tap. If someone said they were heading home and hasn’t tapped “Home safe” by their time, the group gets a nudge to check on them.</p></details>
+      <details><summary>What are circles and plans?{{icon:chevron-right:18}}</summary><p class="small t2">A circle is a private group for your people, like the uni crew or Sunday lunch friends. Anyone in it can float a plan, and everyone answers Going, Maybe or Can’t. Vybez reminds you before it starts.</p></details>
+      <details><summary>Does it cost anything?{{icon:chevron-right:18}}</summary><p class="small t2">Not during early access. Later, hosting a night is planned at ₦2,000 per night after your first free night. Guests never pay, and circles and plans stay free. We’ll tell you before anything changes. See <a class="link" href="/pricing">Pricing</a>.</p></details>
+      <details><summary>How do I delete my account or download my data?{{icon:chevron-right:18}}</summary><p class="small t2">Go to Settings, then Your data. You can download everything as a file, or delete your account and the nights you host.</p></details>
+    </div>
+    <p class="small t2" data-faq-empty hidden>No answers match that. Try another word, or <a class="link" href="#stuck-t">ask us</a>.</p>
+  </section>
   <div class="help-cols">
     {{#djopen}}<section class="card" id="imports" aria-labelledby="imp-t" style="overflow:hidden">
       <div class="p-32 stack gap-4"><h2 class="h4" id="imp-t">Import guides by DJ software</h2><p class="caption t3">Manual file import. No account connection needed.</p></div>

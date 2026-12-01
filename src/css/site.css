@@ -365,6 +365,8 @@ ul, ol { padding: 0; list-style: none; }
 .notice { display: flex; gap: var(--s-sm); align-items: flex-start; padding: var(--s-md) var(--s-md); border-radius: var(--r-md); background: var(--accent-subtle); border: 1px solid rgba(255,79,154,.4); font-size: 14px; line-height: 1.45; }
 .notice .i { color: var(--accent-text); margin-top: 1px; }
 .notice[hidden] { display: none; }
+.preview-bar { align-items: center; background: var(--bg-raised); border-color: var(--border-subtle); }
+.preview-bar .btn { flex: none; }
 
 /* Profile and set */
 .cover-band { height: 320px; }
@@ -456,6 +458,7 @@ a.topic:hover, a.topic:focus-visible { border-color: var(--border-strong); }
 .set-card { border-radius: var(--r-md); overflow: hidden; }
 .set-card > header { padding: var(--s-md) var(--s-lg) var(--s-md); display: flex; flex-direction: column; gap: var(--s-xs); }
 .opt { display: flex; align-items: center; gap: var(--s-md); padding: var(--s-md) var(--s-lg); border-top: 1px solid var(--border-subtle); width: 100%; text-align: left; }
+.set-body { padding: 0 var(--s-lg) var(--s-lg); }
 button.opt:hover { background: rgba(255,255,255,.02); }
 .danger-zone { padding: var(--s-lg); border-radius: var(--r-md); background: var(--danger-subtle); border: 1px solid var(--danger); display: flex; flex-direction: column; gap: var(--s-md); align-items: flex-start; }
 
@@ -560,6 +563,10 @@ button.opt:hover { background: rgba(255,255,255,.02); }
   .int-row { flex-wrap: wrap; }
   .dropzone { flex-wrap: wrap; }
   .opt { padding: var(--s-md); }
+  .set-body { padding: 0 var(--s-md) var(--s-md); }
+  .opt:has(> select) { flex-wrap: wrap; }
+  .opt:has(> select) > .grow { flex-basis: 100%; }
+  .opt > select { width: 100% !important; }
   .set-card > header { padding: var(--s-md) var(--s-md) var(--s-sm); }
   .faq summary { padding: var(--s-md) var(--s-md); }
   .faq details p { padding: 0 var(--s-md) var(--s-md); }
@@ -1138,4 +1145,23 @@ fieldset.field legend { padding: 0; margin-bottom: var(--s-sm); }
   .seg-3 span { font-size: 13px; }
   .option-meter { display: none; }
   .circle-grid { grid-template-columns: 1fr; }
+}
+
+/* Home: "everything around the night" bento. Each card holds a small, real-looking UI snippet. */
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-lg); }
+.bento-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-lg); padding: var(--s-lg); border-radius: var(--r-md); }
+.mock { display: flex; flex-direction: column; gap: var(--s-md); padding: var(--s-md); border-radius: var(--r-md); background: var(--bg-canvas); border: 1px solid var(--border-subtle); }
+.mock-emoji { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--bg-raised); font-size: 20px; }
+.mock .tile.sm { width: 40px; height: 40px; flex: none; }
+.mock .avatar.sm { width: 32px; height: 32px; font-size: 13px; flex: none; }
+.mtag { display: inline-flex; align-items: center; gap: var(--s-xs); padding: var(--s-xs) var(--s-sm); border-radius: var(--r-full); border: 1px solid var(--border-strong); font-size: 13px; line-height: 1.4; color: var(--text-secondary); white-space: nowrap; }
+.mtag-on { background: var(--accent-subtle); border-color: transparent; color: var(--accent-text); }
+.mtag-ok { background: var(--success-subtle); border-color: transparent; color: var(--success); }
+.mtag-warn { background: var(--warning-subtle); border-color: transparent; color: var(--warning); }
+@media (max-width: 960px) { .bento { grid-template-columns: minmax(0, 1fr); gap: var(--s-md); } }
+@media (max-width: 720px) {
+  .bento-card { padding: var(--s-md); gap: var(--s-md); }
+  /* While Vybez DJ is "coming soon", its door is a short teaser on phones so Social leads. */
+  .door-soon { min-height: 280px; }
+  .door-soon .checks { display: none; }
 }

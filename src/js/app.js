@@ -16,7 +16,7 @@ const MODULES = {
   auth: ['signup', 'signin', 'forgot', 'reset', 'welcome'],
   dj: ['dashboard', 'sets', 'set-edit', 'library', 'crates', 'insights', 'golive', 'connections', 'following'],
   social: ['nights', 'plan', 'night', 'door'],
-  public: ['live', 'set', 'profile', 'explore', 'invite', 'upgrade'],
+  public: ['live', 'set', 'profile', 'explore', 'invite', 'upgrade', 'help'],
   account: ['notifications', 'settings', 'home'],
   group: ['group'],
   circles: ['circles', 'circle', 'outing', 'join'],

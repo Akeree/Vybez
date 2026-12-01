@@ -26,7 +26,7 @@
       </div>
     </section>
 {{/djsoon}}
-    <section class="photo door" id="dj" aria-labelledby="door-dj">
+    <section class="photo door{{#djsoon}} door-soon{{/djsoon}}" id="dj" aria-labelledby="door-dj">
       {{photo:bucket:eager}}
       <div class="scrim"></div>
       <div class="over row gap-8 wrap-row"><span class="lockup lg">{{svg:mark}}<span class="lockup-words"><span>vybez</span><span class="lockup-sub">dj</span></span></span>{{#djsoon}}<span class="glass glass-chip">Coming soon</span>{{/djsoon}}</div>
@@ -148,7 +148,42 @@
   </div>
 </section>
 
-<section class="wrap sec" aria-label="Why hosts use Vybez Social">
+{{#djsoon}}
+<section class="wrap sec stack gap-32" aria-labelledby="around-title">
+  <div class="sec-head">
+    <div class="stack">
+      <p class="overline">Before, during and after</p>
+      <h2 class="h2" id="around-title">Everything around the night</h2>
+      <p class="lead" style="max-width:620px">The invite is only the start. Your people plan it together, sort the ride, and check in when they get home.</p>
+    </div>
+  </div>
+  <ul class="bento" aria-label="What Vybez Social does">
+    <li class="card bento-card">
+      <div class="stack gap-8"><p class="overline t3">Circles and plans</p><h3 class="h3">From “we should link up” to a plan</h3><p class="small t2">A private circle for your crew. Anyone can float a plan; everyone answers Going, Maybe or Can’t.</p></div>
+      <div class="mock" aria-hidden="true">
+        <div class="row gap-8"><span class="mock-emoji">🍽️</span><span class="stack grow" style="min-width:0"><span class="label ellipsis">Sunday lunch at Nok</span><span class="caption t3">Sun 13 Dec · 2:00 pm · Lekki crew</span></span></div>
+        <div class="row gap-8 wrap-row"><span class="mtag mtag-on">{{icon:circle-check:14}}Going 5</span><span class="mtag">Maybe 2</span><span class="mtag">Can’t 1</span></div>
+      </div>
+    </li>
+    <li class="card bento-card">
+      <div class="stack gap-8"><p class="overline t3">Rides</p><h3 class="h3">Sort the ride there and home</h3><p class="small t2">Offer seats in your car or split a cab. Each ride gets its own little chat.</p></div>
+      <div class="mock" aria-hidden="true">
+        <div class="row gap-8"><span class="tile sm">{{icon:car:16}}</span><span class="stack grow" style="min-width:0"><span class="label ellipsis">Tunde is driving from Yaba</span><span class="caption t3">Leaves 8:30 pm · 2 seats left</span></span><span class="mtag mtag-on">Join</span></div>
+        <div class="row gap-8"><span class="tile sm">{{icon:car:16}}</span><span class="stack grow" style="min-width:0"><span class="label ellipsis">Split a cab home to Surulere</span><span class="caption t3">After 2:00 am · 3 in</span></span><span class="mtag">Full</span></div>
+      </div>
+    </li>
+    <li class="card bento-card">
+      <div class="stack gap-8"><p class="overline t3">Check-ins</p><h3 class="h3">Know everyone got home</h3><p class="small t2">One tap for “I’m here” and “Home safe”. If someone is late home, the group gets a nudge to check on them. No location shared.</p></div>
+      <div class="mock" aria-hidden="true">
+        <div class="row gap-8"><span class="avatar sm">KA</span><span class="label grow">Kemi A.</span><span class="mtag mtag-ok">{{icon:circle-check:14}}Home safe</span></div>
+        <div class="row gap-8"><span class="avatar sm">FO</span><span class="label grow">Femi O.</span><span class="mtag mtag-warn">Heading home · ~1:30</span></div>
+      </div>
+    </li>
+  </ul>
+  <p class="caption t3">Names and plans above are examples.</p>
+</section>
+
+{{/djsoon}}<section class="wrap sec" aria-label="Why hosts use Vybez Social">
   <figure class="proof">
     <div class="photo">{{photo:rooftop}}</div>
     <div class="stack gap-32">
