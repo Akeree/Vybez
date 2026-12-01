@@ -101,6 +101,10 @@ All data lives in one Upstash Redis database as strings (JSON), sets and lists. 
 | `photo:<night>`, `moment:<night>:<id>`, `file:<path>` | string | Photos kept as base64 before Blob, or when no Blob store is connected. Moved by `scripts/move-photos-to-blob.mjs` |
 | `u:<id>:activity` | list | Notifications (latest 200) |
 | `reset:<token>` | string, 1 h TTL | Password reset links |
+| `circle:<id>` | JSON | Circle: name, emoji, colour, owner, invite code, members (id, short name, mute), occasions |
+| `u:<id>:circles`, `ccode:<code>` | set, string | A member's circles; invite code → circle id |
+| `circle:<id>:plans`, `plan:<id>` | set, JSON | Plans: status, time or time options, place, invitees, answers, availability, changes, per-member reminders and mutes |
+| `circle:<id>:chat:<room>`, `circle:<id>:reacts` | list, JSON | Circle chat (`all`) and each plan's discussion (room = plan id); message reactions |
 | `rl:<key>:<window>` | counter, TTL | Rate limits |
 | `set:*`, `crate:*`, `live:*`, `comment:*`, `react:*` | mixed | Vybez DJ (sets, crates, live rooms, comments, reactions) |
 

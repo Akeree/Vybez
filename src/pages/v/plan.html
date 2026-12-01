@@ -1,0 +1,83 @@
+<!--meta {"title": "Plan", "description": "A plan in your Vybez Social circle.", "layout": "social", "app": "circles", "page": "outing", "noindex": true}-->
+<div class="skeleton" style="height:240px" data-loading></div>
+<div class="card state" data-missing hidden><span class="tile">{{icon:calendar}}</span><h1 class="h4">Plan not found</h1><p class="small t2" data-missing-text>The organiser may have called it off, or it isn’t one you’re invited to.</p><a class="btn btn-outline btn-sm" href="/social/circles">Your circles</a></div>
+<div class="stack gap-16 plan-page" data-content hidden>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/social/circles">Your circles</a>{{icon:chevron-right:16}}<a href="#" data-crumb-circle></a>{{icon:chevron-right:16}}<span aria-current="page" class="t3 ellipsis" data-crumb></span></nav>
+  <header class="plan-hero" data-hero>
+    <span class="plan-glyph" data-glyph></span>
+    <div class="stack gap-8 grow" style="min-width:0">
+      <div class="row gap-8 wrap-row" data-chips></div>
+      <h1 class="h-page" data-title></h1>
+      <p class="small t2" data-by></p>
+    </div>
+    <div class="countdown" data-countdown hidden><span class="overline muted">Starts in</span><span class="countdown-num mono" data-countdown-num></span></div>
+  </header>
+  <p class="notice" data-changed hidden>{{icon:bell-ring:18}}<span data-changed-text></span></p>
+
+  <div class="plan-cols">
+    <div class="stack gap-16">
+      <section class="card p-16 stack gap-16" aria-labelledby="ans-t" data-answer>
+        <div class="row between wrap-row gap-8"><h2 class="h4" id="ans-t">Are you in?</h2><span class="caption t3" data-answer-state></span></div>
+        <div class="answer-row" role="radiogroup" aria-labelledby="ans-t">
+          <button class="answer" type="button" role="radio" aria-checked="false" data-answer-btn="going">{{icon:circle-check:18}}Going</button>
+          <button class="answer" type="button" role="radio" aria-checked="false" data-answer-btn="maybe">{{icon:circle-help:18}}Maybe</button>
+          <button class="answer" type="button" role="radio" aria-checked="false" data-answer-btn="cant">{{icon:circle-x:18}}Can’t make it</button>
+        </div>
+        <div class="row gap-8" data-note-row hidden>
+          <label class="sr-only" for="ans-note">Add a note</label>
+          <input class="input grow" id="ans-note" maxlength="140" placeholder="Add a note if you like" data-note>
+          <button class="btn btn-outline btn-sm" type="button" data-save-note>Save</button>
+        </div>
+        <p class="caption t3" data-note-hint>A note is optional. Everyone invited can see it.</p>
+      </section>
+
+      <section class="card p-16 stack gap-16" aria-labelledby="poll-t" data-poll hidden>
+        <div class="stack gap-4"><h2 class="h4" id="poll-t">When works?</h2><p class="small t2" data-poll-hint>Tick every time you could make. You can change it later.</p></div>
+        <ul class="stack gap-8" data-options></ul>
+        <div class="row gap-8 wrap-row"><button class="btn btn-primary btn-sm" type="button" data-save-votes>Save my times</button><button class="btn btn-outline btn-sm" type="button" data-none-work>None of these work</button></div>
+      </section>
+
+      <section class="card p-16 stack gap-16" aria-labelledby="det-t">
+        <h2 class="h4" id="det-t">Details</h2>
+        <div class="info-row"><span class="ic">{{icon:clock:18}}</span><span class="stack"><span class="label" data-when></span><span class="caption t3" data-when-note></span></span><span class="chip warning changed-chip" data-changed-when hidden>Changed</span></div>
+        <div class="info-row"><span class="ic">{{icon:map-pin:18}}</span><span class="stack"><span class="label" data-place></span><span class="caption t3" data-place-note></span></span><span class="chip warning changed-chip" data-changed-place hidden>Changed</span></div>
+        <p class="small t2 note-box" data-note-box hidden></p>
+      </section>
+
+      <section class="card p-16 stack gap-8 plan-talk" aria-labelledby="talk-t">
+        <div class="row between"><h2 class="h4" id="talk-t">Talk about it</h2><span class="caption t3">Only people invited</span></div>
+        <ol class="chat-log short" aria-live="polite" aria-label="Messages about this plan" data-log></ol>
+        <form class="composer" data-composer autocomplete="off">
+          <label class="sr-only" for="pmsg">Message</label>
+          <textarea class="input composer-input" id="pmsg" name="text" rows="1" maxlength="600" placeholder="Ask or add something" enterkeyhint="send" required></textarea>
+          <button class="icon-btn composer-send" type="submit" aria-label="Send">{{icon:send:18}}</button>
+        </form>
+      </section>
+    </div>
+
+    <aside class="stack gap-16" aria-label="Who’s coming and reminders">
+      <section class="card p-16 stack gap-16" aria-labelledby="who-t">
+        <div class="row between"><h2 class="h4" id="who-t">Who’s coming</h2><span class="caption t3" data-invited></span></div>
+        <div class="tally" data-tally></div>
+        <div class="stack gap-16" data-people></div>
+        <button class="btn btn-outline btn-sm" type="button" data-nudge hidden style="align-self:flex-start">{{icon:bell-ring:16}}Nudge people who haven’t answered</button>
+      </section>
+      <section class="card p-16 stack gap-16" aria-labelledby="rem-t">
+        <div class="stack gap-4"><h2 class="h4" id="rem-t">Reminders</h2><p class="small t2" data-remind-hint>We’ll pop up a reminder on Vybez before it starts.</p></div>
+        <div class="field"><label for="remind">Remind me</label><select class="input" id="remind" data-remind><option value="1440">A day before</option><option value="180">3 hours before</option><option value="60">An hour before</option><option value="0">Don’t remind me</option></select></div>
+        <a class="btn btn-outline btn-sm" href="#" data-ics download="plan.ics" hidden style="align-self:flex-start">{{icon:calendar-check:16}}Add to my calendar</a>
+        <div class="setting" data-tap-row><span class="stack grow gap-2"><span class="label" id="mute-l">Mute this plan</span><span class="caption t3">No notifications or pop-ups about it. You stay invited.</span></span><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="mute-l" data-mute-plan></button></div>
+      </section>
+      <section class="card p-16 stack gap-8" aria-labelledby="upd-t" data-updates hidden>
+        <h2 class="h4" id="upd-t">Updates</h2>
+        <ol class="stack gap-8" data-update-list></ol>
+      </section>
+      <div class="danger-zone" data-org-actions hidden>
+        <h2 class="h4">Organiser</h2>
+        <p class="small t2">Changes to the time, place or status are posted to the circle and sent to everyone invited.</p>
+        <div class="row gap-8 wrap-row"><button class="btn btn-outline btn-sm" type="button" data-edit>{{icon:pencil:16}}Edit plan</button><button class="btn btn-outline btn-sm" type="button" data-confirm hidden>{{icon:circle-check:16}}Confirm it</button><button class="btn btn-danger btn-sm" type="button" data-delete>{{icon:trash-2:16}}Call it off</button></div>
+      </div>
+    </aside>
+  </div>
+</div>
+{{> plan-form}}

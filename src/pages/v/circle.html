@@ -1,0 +1,87 @@
+<!--meta {"title": "Circle", "description": "A private circle on Vybez Social.", "layout": "social", "app": "circles", "page": "circle", "noindex": true}-->
+<div class="skeleton" style="height:200px" data-loading></div>
+<div class="card state" data-missing hidden><span class="tile">{{icon:users}}</span><h1 class="h4">Circle not found</h1><p class="small t2">It may have been deleted, or you’re not in it. Ask a friend in the circle for the invite link.</p><a class="btn btn-outline btn-sm" href="/social/circles">Your circles</a></div>
+<div class="stack gap-16 circle-page" data-content hidden>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/social/circles">Your circles</a>{{icon:chevron-right:16}}<span aria-current="page" class="t3" data-crumb></span></nav>
+  <div class="app-head end">
+    <div class="row gap-16" style="min-width:0">
+      <span class="circle-av xl" data-av></span>
+      <div class="stack gap-4" style="min-width:0"><h1 class="h-page ellipsis" data-name></h1><p class="small t2" data-sub></p></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-outline btn-pad-sm" type="button" data-invite>{{icon:user-plus:18}}Invite</button>
+      <button class="btn btn-primary btn-pad-sm" type="button" data-new-plan>{{icon:calendar-plus:18}}New plan</button>
+    </div>
+  </div>
+  <a class="occasion-band" href="#plans" data-occasion hidden></a>
+
+  <div class="tabs group-tabs" role="tablist" aria-label="Circle">
+    <button class="tab" type="button" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="true" data-tab="chat">Chat</button>
+    <button class="tab" type="button" role="tab" id="tab-plans" aria-controls="panel-plans" aria-selected="false" data-tab="plans" tabindex="-1">Plans <span class="t3" data-plan-count></span></button>
+    <button class="tab" type="button" role="tab" id="tab-people" aria-controls="panel-people" aria-selected="false" data-tab="people" tabindex="-1">People <span class="t3" data-people-count></span></button>
+  </div>
+
+  <section class="group-panel chat-panel circle-chat" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" data-panel="chat">
+    <ol class="chat-log" aria-live="polite" aria-label="Messages" data-log></ol>
+    <div class="prompt-row" data-prompts>
+      <span class="caption t3">Ideas</span>
+      <button class="chip-btn" type="button" data-prompt>Who’s bringing snacks? 🍿</button>
+      <button class="chip-btn" type="button" data-prompt>Pick our match-day colours 🟡🟢</button>
+      <button class="chip-btn" type="button" data-prompt>Who’s free this weekend? 📅</button>
+      <button class="icon-btn ghost sm" type="button" aria-label="Hide ideas" data-hide-prompts>{{icon:x:16}}</button>
+    </div>
+    <form class="composer" data-composer autocomplete="off">
+      <label class="sr-only" for="msg">Message</label>
+      <textarea class="input composer-input" id="msg" name="text" rows="1" maxlength="600" placeholder="Message the circle" enterkeyhint="send" required></textarea>
+      <button class="icon-btn composer-send" type="submit" aria-label="Send">{{icon:send:18}}</button>
+    </form>
+  </section>
+
+  <section class="group-panel stack gap-16" id="panel-plans" role="tabpanel" aria-labelledby="tab-plans" data-panel="plans" hidden>
+    <div class="row between wrap-row gap-8">
+      <div class="pills" role="group" aria-label="Show plans" data-plan-filter>
+        <button class="pill" type="button" aria-pressed="true" data-k="upcoming">Coming up</button>
+        <button class="pill" type="button" aria-pressed="false" data-k="idea">Ideas</button>
+        <button class="pill" type="button" aria-pressed="false" data-k="past">Past</button>
+      </div>
+      <button class="btn btn-primary btn-sm" type="button" data-new-plan>{{icon:plus:16}}New plan</button>
+    </div>
+    <div class="stack gap-8" data-plans></div>
+    <div class="card p-16 stack gap-16" aria-labelledby="occ-t">
+      <div class="stack gap-4"><h2 class="h4" id="occ-t">Occasions</h2><p class="small t2">A season the circle shares, like Brazil 2026 or December in Lagos. Plans for it show together, and the pinned one sits at the top.</p></div>
+      <ul class="stack gap-8" data-occasions></ul>
+      <form class="row gap-8 wrap-row" data-occasion-form autocomplete="off">
+        <label class="sr-only" for="occ-name">Occasion name</label>
+        <input class="input grow" id="occ-name" name="name" maxlength="40" placeholder="e.g. Brazil 2026" required style="min-width:180px">
+        <button class="btn btn-outline btn-sm" type="submit">{{icon:pin:16}}Start it</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="group-panel stack gap-16" id="panel-people" role="tabpanel" aria-labelledby="tab-people" data-panel="people" hidden>
+    <div class="card p-16 stack gap-16">
+      <div class="row between"><h2 class="h4">Invite link</h2><span class="caption t3">Joining needs a tap to confirm</span></div>
+      <div class="row gap-8"><span class="search grow" style="height:40px"><span class="mono ellipsis" style="color:var(--text-primary)" data-link></span></span><button class="btn btn-outline btn-sm" type="button" data-copy-link>{{icon:copy:14}}Copy</button></div>
+      <div class="row gap-8 wrap-row">
+        <a class="btn btn-outline btn-sm" href="#" data-wa target="_blank" rel="noopener">{{brand:whatsapp:16}}WhatsApp</a>
+        <button class="btn btn-outline btn-sm" type="button" data-reset-link hidden>{{icon:refresh-cw:16}}New link</button>
+      </div>
+    </div>
+    <div class="card p-16 stack gap-8"><h2 class="h4">People</h2><ul class="stack" data-members></ul></div>
+    <div class="card p-16 stack gap-16">
+      <div class="stack gap-4"><h2 class="h4">What you hear about</h2><p class="small t2">Only changes your notifications and reminders. You stay in the circle.</p></div>
+      <div class="seg seg-3" role="radiogroup" aria-label="What you hear about" data-mute>
+        <label><input type="radio" name="mute" value="none"><span>{{icon:bell-ring:16}}Everything</span></label>
+        <label><input type="radio" name="mute" value="quiet"><span>{{icon:bell:16}}Just what needs me</span></label>
+        <label><input type="radio" name="mute" value="all"><span>{{icon:bell-off:16}}Nothing</span></label>
+      </div>
+    </div>
+    <div class="danger-zone">
+      <h2 class="h4">Leave or delete</h2>
+      <p class="small t2" data-danger-text>Leaving takes you out of the chat and its plans. You can come back with the link.</p>
+      <div class="row gap-8 wrap-row"><button class="btn btn-outline btn-sm" type="button" data-edit-circle hidden>{{icon:pencil:16}}Rename or restyle</button><button class="btn btn-outline btn-sm" type="button" data-leave>{{icon:log-out:16}}Leave circle</button><button class="btn btn-danger btn-sm" type="button" data-delete hidden>{{icon:trash-2:16}}Delete circle</button></div>
+    </div>
+  </section>
+</div>
+{{> plan-form}}
+{{> circle-form}}

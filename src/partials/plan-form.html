@@ -1,0 +1,57 @@
+<dialog class="modal modal-wide" data-plan-dialog aria-labelledby="plan-t">
+  <form class="stack gap-16" data-plan-form novalidate>
+    <div class="row between"><h2 class="h4" id="plan-t" data-plan-form-title>New plan</h2><button class="icon-btn ghost" type="button" aria-label="Close" data-close>{{icon:x}}</button></div>
+    <div class="field"><label for="pf-title">What’s the plan?</label><input class="input" id="pf-title" name="title" maxlength="80" required placeholder="e.g. Brazil vs Serbia watch party"></div>
+    <fieldset class="field">
+      <legend class="label">Kind of plan</legend>
+      <div class="theme-pick" role="radiogroup" aria-label="Kind of plan" data-theme-pick>
+        <button type="button" role="radio" aria-checked="true" data-theme="hangout">{{icon:sparkles:18}}<span>Hangout</span></button>
+        <button type="button" role="radio" aria-checked="false" data-theme="dinner">{{icon:utensils:18}}<span>Food</span></button>
+        <button type="button" role="radio" aria-checked="false" data-theme="watch">{{icon:tv:18}}<span>Watch party</span></button>
+        <button type="button" role="radio" aria-checked="false" data-theme="birthday">{{icon:cake:18}}<span>Birthday</span></button>
+        <button type="button" role="radio" aria-checked="false" data-theme="trip">{{icon:plane:18}}<span>Trip</span></button>
+        <button type="button" role="radio" aria-checked="false" data-theme="night">{{icon:party-popper:18}}<span>Night out</span></button>
+      </div>
+    </fieldset>
+    <fieldset class="field">
+      <legend class="label">Where it stands</legend>
+      <div class="seg seg-3" role="radiogroup">
+        <label><input type="radio" name="status" value="idea"><span>Just an idea</span></label>
+        <label><input type="radio" name="status" value="sorting" checked><span>Sorting it out</span></label>
+        <label><input type="radio" name="status" value="confirmed"><span>Confirmed</span></label>
+      </div>
+      <span class="hint" data-status-hint>People can answer Going, Maybe or Can’t make it.</span>
+    </fieldset>
+    <fieldset class="field">
+      <legend class="label">When</legend>
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="timeMode" value="one" checked><span>{{icon:calendar:16}}I know when</span></label>
+        <label><input type="radio" name="timeMode" value="options"><span>{{icon:list-checks:16}}Ask what works</span></label>
+      </div>
+      <div class="stack gap-8" data-time-one><input class="input" name="when" type="datetime-local" aria-label="Date and time"><span class="hint">Lagos time (WAT). Leave empty if you don’t know yet.</span></div>
+      <div class="stack gap-8" data-time-options hidden>
+        <div class="stack gap-8" data-option-list></div>
+        <button class="btn btn-outline btn-sm" type="button" data-add-option style="align-self:flex-start">{{icon:plus:16}}Add a time</button>
+        <span class="hint">Up to 5 times. Everyone ticks the ones that work, then you pick one.</span>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="pf-place">Where</label>
+      <input class="input" id="pf-place" name="place" maxlength="120" placeholder="e.g. Ada’s place, Yaba">
+      <label class="row gap-8 check-row"><input type="checkbox" name="placeTbd"> <span class="small">To be decided</span></label>
+    </div>
+    <div class="field" data-occasion-field hidden><label for="pf-occ">Part of</label><select class="input" id="pf-occ" name="occasion"><option value="">Nothing in particular</option></select></div>
+    <div class="field"><label for="pf-note">Details <span class="t3">(optional)</span></label><textarea class="input textarea" id="pf-note" name="note" rows="2" maxlength="500" placeholder="Bring your jersey. We’re ordering suya."></textarea></div>
+    <fieldset class="field">
+      <legend class="label">Who’s invited</legend>
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="inviteMode" value="all" checked><span>Everyone in the circle</span></label>
+        <label><input type="radio" name="inviteMode" value="some"><span>Pick people</span></label>
+      </div>
+      <div class="invite-pick" data-invite-pick hidden></div>
+      <span class="hint" data-invite-hint>People who join the circle later are invited too.</span>
+    </fieldset>
+    <p class="form-error" data-error role="alert" hidden></p>
+    <div class="row gap-8" style="justify-content:flex-end"><button class="btn btn-outline btn-sm" type="button" data-close>Cancel</button><button class="btn btn-primary btn-sm" type="submit" data-plan-submit>Share plan</button></div>
+  </form>
+</dialog>

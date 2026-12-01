@@ -1,0 +1,30 @@
+<!--meta {"title": "Join a circle", "description": "You’ve been invited to a private circle on Vybez Social.", "layout": "bare", "page": "join", "noindex": true}-->
+<div class="phone-page join-page">
+  <div class="row between" style="padding:16px"><a href="/" aria-label="Vybez home">{{lockup:social}}</a></div>
+  <div class="content">
+    <div class="skeleton" style="height:280px" data-loading></div>
+    <div class="card state" data-missing hidden><span class="tile">{{icon:circle-x}}</span><h1 class="h4">This link doesn’t work any more</h1><p class="small t2">The circle may have a new link, or it was deleted. Ask a friend in it for a fresh one.</p><a class="btn btn-outline btn-sm" href="/social/circles">Your circles</a></div>
+    <div class="card join-card stack gap-16" data-content hidden>
+      <span class="circle-av xl" data-av></span>
+      <div class="stack gap-4"><p class="overline">Private circle</p><h1 class="h-page" data-name></h1><p class="t2" data-by></p></div>
+      <div class="row gap-8"><span class="faces" data-faces></span><span class="small t2" data-count></span></div>
+      <ul class="stack gap-8 small t2 join-points">
+        <li class="row gap-8">{{icon:messages-square:16}}<span>Chat with the circle and react to messages</span></li>
+        <li class="row gap-8">{{icon:calendar-check:16}}<span>See plans and answer Going, Maybe or Can’t make it</span></li>
+        <li class="row gap-8">{{icon:bell-ring:16}}<span>Get reminders before things start. Mute any time.</span></li>
+      </ul>
+      <div class="stack gap-8" data-signed-in-actions hidden>
+        <button class="btn btn-primary btn-block" type="button" data-join>Join the circle</button>
+        <p class="caption t3">Joining lets everyone in the circle see your first name and initial.</p>
+      </div>
+      <div class="stack gap-8" data-member hidden><a class="btn btn-primary btn-block" href="#" data-open>Open the circle</a><p class="caption t3">You’re already in this circle.</p></div>
+      <div class="stack gap-8" data-dj hidden><p class="small t2">Circles are part of Vybez Social. You’re signed in to Vybez DJ, so sign out and use a Vybez Social account to join.</p></div>
+      <div class="stack gap-8" data-signed-out-actions hidden>
+        <a class="btn btn-primary btn-block" href="#" data-signup>Create a free account to join</a>
+        <a class="btn btn-outline btn-block" href="#" data-signin>{{icon:log-in:16}}I have an account</a>
+        <p class="caption t3">Circles need an account so your friends know it’s you and you get reminders. It takes a minute.</p>
+      </div>
+      <p class="form-error" data-error role="alert" hidden></p>
+    </div>
+  </div>
+</div>
