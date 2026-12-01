@@ -237,6 +237,18 @@
       "destination": "/v/set-edit"
     },
     {
+      "source": "/social/circles/:id",
+      "destination": "/v/circle"
+    },
+    {
+      "source": "/social/plans/:id",
+      "destination": "/v/plan"
+    },
+    {
+      "source": "/c/:code",
+      "destination": "/v/join"
+    },
+    {
       "source": "/social/:id/door",
       "destination": "/v/door"
     },

@@ -37,7 +37,7 @@ function redisBackend() {
   };
 }
 
-// A tiny Redis subset in plain JS: strings, sets, lists, counters with expiry.
+// A tiny Redis subset in plain JS: strings, sets, lists, hashes, counters with expiry.
 function localBackend(file) {
   let db = { s: {}, x: {} };
   if (file && existsSync(file)) {
@@ -75,6 +75,13 @@ function localBackend(file) {
     LRANGE: (k, a, b) => { const l = live(k) || []; const end = Number(b) < 0 ? l.length + Number(b) : Number(b); return l.slice(Number(a), end + 1); },
     LTRIM: (k, a, b) => { const l = live(k) || []; const end = Number(b) < 0 ? l.length + Number(b) : Number(b); db.s[k] = l.slice(Number(a), end + 1); return 'OK'; },
     LLEN: (k) => (live(k) || []).length,
+    // Hashes are kept as [field, value, ...], the same flat shape Upstash returns for HGETALL.
+    HSET: (k, ...fv) => {
+      const h = Object.fromEntries(((l) => l.reduce((a, v, i) => (i % 2 ? a : [...a, [v, l[i + 1]]]), []))(live(k) || []));
+      let n = 0; for (let i = 0; i < fv.length; i += 2) { if (!(fv[i] in h)) n++; h[fv[i]] = String(fv[i + 1]); }
+      db.s[k] = Object.entries(h).flat(); return n;
+    },
+    HGETALL: (k) => [...(live(k) || [])],
     LREM: (k, count, v) => {
       const l = live(k) || []; let left = Number(count) || l.length; let n = 0;
       db.s[k] = l.filter((x) => { if (left > 0 && x === String(v)) { left--; n++; return false; } return true; });
@@ -87,7 +94,7 @@ function localBackend(file) {
       const op = ops[String(name).toUpperCase()];
       if (!op) throw new Error(`Unsupported command ${name}`);
       const r = op(...args.map(String));
-      if (!['GET', 'MGET', 'SMEMBERS', 'SISMEMBER', 'SCARD', 'LRANGE', 'LLEN'].includes(String(name).toUpperCase())) save();
+      if (!['GET', 'MGET', 'SMEMBERS', 'SISMEMBER', 'SCARD', 'LRANGE', 'LLEN', 'HGETALL'].includes(String(name).toUpperCase())) save();
       return r;
     },
     async pipe(cmds) { const out = []; for (const c of cmds) out.push(await this.cmd(...c)); return out; },
@@ -104,15 +111,28 @@ function pick() {
 
 const backend = pick();
 
+// Preview deployments must never touch live data. On Vercel Preview every key gets a
+// "preview:" prefix, so even if Preview shares the Production database (as it did until
+// Nov 2026) test nights, accounts and rate limits live in their own space. Give Preview its
+// own Upstash database as well and the prefix is simply harmless. STORE_PREFIX overrides it.
+export const KEY_PREFIX = process.env.STORE_PREFIX ?? (process.env.VERCEL_ENV === 'preview' ? 'preview:' : '');
+const ALL_KEYS = new Set(['MGET', 'DEL']); // every argument is a key; other commands: the first one
+export function prefixed([name, ...args]) {
+  if (!KEY_PREFIX || !args.length) return [name, ...args];
+  const all = ALL_KEYS.has(String(name).toUpperCase());
+  return [name, ...args.map((a, i) => (all || i === 0 ? KEY_PREFIX + a : a))];
+}
+
 export const store = {
   kind: backend.kind,
-  cmd: (...a) => backend.cmd(...a),
-  pipe: (c) => backend.pipe(c),
-  async getJSON(k) { const v = await backend.cmd('GET', k); return v ? JSON.parse(v) : null; },
-  async setJSON(k, v, ttlSec) { return ttlSec ? backend.cmd('SET', k, JSON.stringify(v), 'EX', ttlSec) : backend.cmd('SET', k, JSON.stringify(v)); },
+  prefix: KEY_PREFIX,
+  cmd: (...a) => backend.cmd(...prefixed(a)),
+  pipe: (c) => backend.pipe(c.map(prefixed)),
+  async getJSON(k) { const v = await store.cmd('GET', k); return v ? JSON.parse(v) : null; },
+  async setJSON(k, v, ttlSec) { return ttlSec ? store.cmd('SET', k, JSON.stringify(v), 'EX', ttlSec) : store.cmd('SET', k, JSON.stringify(v)); },
   async mgetJSON(keys) {
     if (!keys.length) return [];
-    const vals = await backend.cmd('MGET', ...keys);
+    const vals = await store.cmd('MGET', ...keys);
     return vals.map((v) => (v ? JSON.parse(v) : null));
   },
 };

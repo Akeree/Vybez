@@ -1,5 +1,5 @@
 // Public pages anyone can open: live rooms, set pages, profiles, Explore, invites.
-import { $, BRAND, I, ago, apple, copy, download, esc, fmtDate, fmtWhen, initials, isId, lagos, listenLinks, num, plural, seg, spotify, store, toast, trackLine } from '../core/util.js';
+import { $, $$, BRAND, I, ago, apple, copy, download, esc, fmtDate, fmtWhen, initials, isId, lagos, listenLinks, num, plural, seg, spotify, store, toast, trackLine } from '../core/util.js';
 import { api, onSubmit, toSignin } from '../core/api.js';
 import { S, mePromise } from '../core/session.js';
 import { EMOJI, EMOJI_LABEL, emptyState, feedItem, statusChip, tracklistItems, visLabel } from '../core/ui.js';
@@ -230,6 +230,10 @@ pages.invite = async () => {
     $('[data-going]').textContent = inv.going ? `${inv.goingNames.join(', ')}${inv.going > inv.goingNames.length ? ` and ${inv.going - inv.goingNames.length} ${inv.going - inv.goingNames.length === 1 ? 'other' : 'others'}` : ''} ${inv.going === 1 ? 'is' : 'are'} going` : 'Be the first to say yes.';
     $('[data-host-chip]').hidden = !inv.isHost;
     if (inv.isHost) { const m = $('[data-manage]'); m.hidden = false; m.href = `/social/${inv.nightId}`; }
+    // The host sees the guest page as a preview: the RSVP form is shown but can't be sent.
+    $('[data-preview]').hidden = !inv.isHost;
+    if (inv.isHost) $('[data-preview-edit]').href = `/social/new?edit=${inv.nightId}`;
+    rf.querySelectorAll('input, button').forEach((el) => { el.disabled = !!inv.isHost; });
     const showForm = !cancelled && (!g || ['cant', 'left'].includes(g.status));
     rf.hidden = !showForm;
     $('[data-plus-row]').hidden = !inv.plusOnes;
@@ -308,5 +312,24 @@ pages.upgrade = async () => {
   if (!S.me) { const n = document.createElement('p'); n.className = 'notice'; n.innerHTML = `${I('info', 18)}<span>You’ll need a free account first. <a class="link" href="/signup?next=/upgrade">Create one</a> or <a class="link" href="/signin?next=/upgrade">sign in</a>.</span>`; $('[data-pay]').prepend(n); }
 };
 
+
+// Help: the search box filters the questions as you type and opens the matches.
+pages.help = async () => {
+  const input = $('[data-help-search]');
+  const items = $$('[data-faq] details');
+  if (!input || !items.length) return;
+  const run = () => {
+    const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const d of items) {
+      const hit = words.every((w) => d.textContent.toLowerCase().includes(w));
+      d.hidden = !hit; d.open = !!words.length && hit;
+      if (hit) shown += 1;
+    }
+    $('[data-faq-empty]').hidden = shown > 0;
+  };
+  input.addEventListener('input', run);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#faq')?.scrollIntoView({ block: 'start' }); } });
+};
 
 export default pages;

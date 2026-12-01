@@ -30,7 +30,7 @@ export function bindImport(zone, input, handler) {
   input?.addEventListener('change', () => { run(input.files); input.value = ''; });
 }
 
-export const ACT_ICON = { follow: 'user-plus', rsvp: 'ticket', comment: 'message-square-quote', save: 'bookmark', live: 'radio' };
+export const ACT_ICON = { plan: 'calendar-check', circle: 'users', follow: 'user-plus', rsvp: 'ticket', comment: 'message-square-quote', save: 'bookmark', live: 'radio' };
 export const activityRow = (a) => `<a class="activity-row" href="${esc(a.link || '#')}"><span class="tile">${I(ACT_ICON[a.type] || 'bell', 16)}</span><span class="grow">${esc(a.text)}<br><span class="caption t3">${ago(a.at)}</span></span></a>`;
 
 export const nightRow = (n) => {

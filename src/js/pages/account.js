@@ -6,6 +6,10 @@ import { ACT_ICON, emptyState } from '../core/ui.js';
 const pages = {};
 
 const NOTIF_ICON = ACT_ICON;
+// Each side gets its own empty inbox, with the one action that fills it.
+const emptyInbox = () => productOf(S.me) === 'dj'
+  ? emptyState('bell', 'Nothing here yet', 'Follows, saves, comments and live rooms from DJs you follow show up here.')
+  : emptyState('bell', 'You’re all caught up', 'RSVPs to your nights and news from your circles show up here: new plans, answers, changes and nudges.', '<div class="row gap-8 wrap-row" style="justify-content:center"><a class="btn btn-primary btn-sm" href="/social/new">Plan a night</a><a class="btn btn-outline btn-sm" href="/social/circles">Your circles</a></div>');
 pages.notifications = async () => {
   await requireUser();
   // DJ accounts get follows, saves, comments and live rooms; Social accounts get RSVPs.
@@ -13,7 +17,7 @@ pages.notifications = async () => {
   let k = 'all';
   const render = () => {
     const list = items.filter((n) => k === 'all' || n.type === k || (k === 'comment' && n.type === 'save'));
-    $('[data-notifs]').innerHTML = list.length ? list.map((n) => `<li class="${n.at > readAt ? 'unread' : ''}"><span class="tile">${I(NOTIF_ICON[n.type] || 'bell', 18)}</span><a class="stack grow gap-2" href="${esc(n.link || '#')}"><span class="small">${esc(n.text)}</span><span class="caption t3">${ago(n.at)}</span></a>${n.at > readAt ? '<span class="badge">New</span>' : ''}</li>`).join('') : `<li>${emptyState('bell', 'Nothing here yet', 'Follows, RSVPs, comments and live rooms from DJs you follow show up here.')}</li>`;
+    $('[data-notifs]').innerHTML = list.length ? list.map((n) => `<li class="${n.at > readAt ? 'unread' : ''}"><span class="tile">${I(NOTIF_ICON[n.type] || 'bell', 18)}</span><a class="stack grow gap-2" href="${esc(n.link || '#')}"><span class="small">${esc(n.text)}</span><span class="caption t3">${ago(n.at)}</span></a>${n.at > readAt ? '<span class="badge">New</span>' : ''}</li>`).join('') : `<li>${emptyInbox()}</li>`;
   };
   $$('[data-notif-filter] [data-k]').forEach((b) => b.addEventListener('click', () => { k = b.dataset.k; $$('[data-notif-filter] [data-k]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(); }));
   render();

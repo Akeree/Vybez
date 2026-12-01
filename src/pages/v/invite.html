@@ -10,6 +10,7 @@
     <div class="skeleton" style="height:160px" data-loading></div>
     <div class="card state" data-missing hidden><span class="tile">{{icon:circle-x}}</span><h1 class="h4">This invite doesn’t exist</h1><p class="small t2">Ask your host for a fresh link.</p></div>
     <div class="stack gap-16" data-content hidden>
+      <div class="notice preview-bar" data-preview hidden>{{icon:eye:18}}<span class="grow"><strong>Guest preview.</strong> This is what guests see when they open your link.</span><a class="btn btn-outline btn-sm" href="#" data-preview-edit>Edit</a></div>
       <div class="row gap-8 wrap-row" data-chips></div>
       <div class="stack gap-4"><h1 class="h1" data-title></h1><p class="t2" data-host></p></div>
       <div class="notice" data-cancelled hidden>{{icon:triangle-alert:18}}<span><strong>The host cancelled this night.</strong> Nothing else to do.</span></div>
@@ -66,7 +67,7 @@
       </div>
 
       <button class="btn btn-outline btn-block" type="button" data-leave hidden style="color:var(--danger)">Plans changed? Leave the list</button>
-      <a class="btn btn-primary btn-block" href="#" data-manage hidden>{{icon:users:18}}Manage guest list</a>
+      <a class="btn btn-outline btn-block" href="#" data-manage hidden>{{icon:users:18}}Manage guest list</a>
       <p class="caption t3" style="text-align:center">Made with Vybez Social. <a class="link" href="/social/new">Plan your own night</a> · <a class="link" href="/help#report">Report this invite</a></p>
     </div>
   </div>

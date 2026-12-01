@@ -1,7 +1,7 @@
 // Vybez API entry. One Web-standard handler (Request -> Response) used by the Vercel function
 // (api/index.js) and the local dev server (scripts/dev.mjs).
 //   lib/http.js      errors, validation, rate limits, router
-//   domain/*.js      data and rules (users, music, live, nights, email)
+//   domain/*.js      data and rules (users, music, live, nights, group, circles, email)
 //   routes/*.js      endpoints, grouped by product: auth, account, dj, social
 import { routes, HttpError, fail, json, clientIp } from './lib/http.js';
 import { sessionCookie, productCookie, getCookie, PRODUCT_COOKIE } from './auth.js';
@@ -12,7 +12,10 @@ import './routes/account.js';
 import './routes/dj.js';
 import './routes/social.js';
 import './routes/group.js';
+import './routes/circles.js';
 import { momentResponse } from './domain/group.js';
+import { reportError } from './monitor.js';
+import './routes/monitor.js';
 
 export async function handle(req) {
   const url = new URL(req.url);
@@ -84,7 +87,7 @@ export async function handle(req) {
     fail(matched ? 405 : 404, matched ? 'Method not allowed.' : 'Not found.');
   } catch (err) {
     if (err instanceof HttpError) return json({ error: err.message, ...(err.extra || {}) }, err.status);
-    console.error(err);
+    await reportError(err, req);
     return json({ error: 'Something went wrong on our side. Try again.' }, 500);
   }
 }
