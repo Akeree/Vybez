@@ -502,9 +502,9 @@ pages.outing = async () => {
     nudge.disabled = Date.now() - (p.nudgedAt || 0) < 6 * 3600e3;
     if (nudge.disabled) nudge.title = 'You can nudge again 6 hours after the last time.';
     // Reminders
-    $('[data-remind]').value = String(p.remind ?? 1440);
+    $('[data-remind]').value = p.remind === 0 ? '0' : '300';
     $('[data-remind]').disabled = !p.when || !p.invited;
-    $('[data-remind-hint]').textContent = p.when ? 'We’ll pop up a reminder on Vybez before it starts.' : 'Reminders start once the plan has a time.';
+    $('[data-remind-hint]').textContent = p.when ? 'We’ll pop up a reminder on Vybez 5 hours, 1 hour and 30 minutes before it starts.' : 'Reminders start once the plan has a time.';
     const icsLink = $('[data-ics]'); icsLink.hidden = !p.when; if (p.when) { icsLink.href = ics(); icsLink.download = `${p.title.replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'plan'}.ics`; }
     $('[data-mute-plan]').setAttribute('aria-checked', String(p.muted));
     // Updates log

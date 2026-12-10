@@ -27,7 +27,11 @@ export const STATUSES = ['idea', 'sorting', 'confirmed'];
 export const ANSWERS = ['going', 'maybe', 'cant'];
 // How a member hears about a circle: everything, only things that need them, or nothing.
 export const MUTES = ['none', 'quiet', 'all'];
-export const REMIND_MINS = [0, 60, 180, 1440];
+// A member's reminder setting for a plan: 0 is off, anything else is on. When on, the "starting
+// soon" pop-up comes back at each of these points (minutes before the start). Older plans may
+// still hold 60, 180 or 1440 from the earlier single-time picker; those count as on.
+export const REMIND_MINS = [0, 300];
+export const REMIND_STAGES = [300, 60, 30];
 
 export const circleKey = (id) => `circle:${id}`;
 export const plansKey = (cid) => `circle:${cid}:plans`;
@@ -275,11 +279,12 @@ export function remindersFor(uid, circles, plans, t = now()) {
     const base = { plan: p.id, title: p.title, theme: p.theme, circle: c.name, emoji: c.emoji, when: p.when || '', by: c.members.find((m) => m.id === p.by)?.name || p.byName };
     const v = p.updatedAt || p.createdAt;
     const organiser = p.by === uid;
-    // Starting soon: answered yes or maybe and inside the member's reminder window (default a day).
-    if (p.when && mine && mine.a !== 'cant') {
-      const lead = (p.reminders?.[uid] ?? 1440) * 60e3;
+    // Starting soon: answered yes or maybe, reminders on, and within 5 hours. The key carries the
+    // stage (5 hours, 1 hour, 30 minutes) so a closed pop-up comes back at the next one.
+    if (p.when && mine && mine.a !== 'cant' && (p.reminders?.[uid] ?? REMIND_STAGES[0]) > 0) {
       const left = at - t;
-      if (lead > 0 && left > -HOUR && left <= lead) out.push({ ...base, type: 'soon', key: `soon:${p.id}:${p.when}:${lead}`, mins: Math.round(left / 60e3), rank: 0 });
+      const stage = [...REMIND_STAGES].sort((a, b) => a - b).find((m) => left <= m * 60e3);
+      if (stage && left > -HOUR) out.push({ ...base, type: 'soon', key: `soon:${p.id}:${p.when}:${stage}`, mins: Math.round(left / 60e3), rank: 0 });
     }
     // Changes made by someone else since this member last looked.
     const fresh = (p.changes || []).filter((ch) => ch.at > (p.seen?.[uid] || 0) && ch.by !== uid);
